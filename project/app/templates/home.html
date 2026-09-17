@@ -1,0 +1,48 @@
+{% extends 'base.html' %}{% from 'macros.html' import product_card %}{% block title %}MediStore — Health essentials,
+securely delivered{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div><span class="pill">Trusted healthcare marketplace</span>
+            <h1>Everyday care, made <em>simple.</em></h1>
+            <p>Browse quality medicines and wellness essentials from verified manufacturers, with a secure checkout from
+                start to finish.</p>
+            <form class="hero-search" action="{{ url_for('main.products') }}" method="get"><label class="sr-only"
+                    for="hero-q">Search products</label><input id="hero-q" name="q" maxlength="100"
+                    placeholder="Search medicine, wellness, manufacturer…"><button class="btn"
+                    type="submit">Search</button></form>
+            <div class="trust-row"><span>✓ Secure checkout</span><span>✓ Verified inventory</span><span>✓ Protected
+                    account</span></div>
+        </div>
+        <div class="hero-panel">
+            <div class="cross">+</div>
+            <p class="eyebrow">Care you can count on</p>
+            <h2>Health essentials for every home.</h2>
+            <div class="mini-stats"><span><strong>100%</strong> secure</span><span><strong>24/7</strong> access</span>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section container">
+    <div class="section-head">
+        <div><span class="eyebrow">Shop by need</span>
+            <h2>Popular categories</h2>
+        </div><a href="{{ url_for('main.products') }}">View all →</a>
+    </div>
+    <div class="category-grid">{% for c in categories %}<a class="category-card"
+            href="{{ url_for('main.products', category=c.id) }}"><span>✚</span>
+            <div><strong>{{ c.name }}</strong><small>{{ c.description|truncate(60) }}</small></div>
+        </a>{% else %}<p>No categories yet.</p>{% endfor %}</div>
+</section>
+<section class="section section-tint">
+    <div class="container">
+        <div class="section-head">
+            <div><span class="eyebrow">Fresh inventory</span>
+                <h2>Featured products</h2>
+            </div><a href="{{ url_for('main.products') }}">Shop all →</a>
+        </div>
+        <div class="product-grid">{% for p in products %}{{ product_card(p) }}{% else %}<div class="empty">Products will
+                appear here after an administrator adds them.</div>{% endfor %}</div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}{{ title }} · MediStore{% endblock %}{% block content %}<section
+    class="page-head compact">
+    <div class="container"><span class="eyebrow">Product management</span>
+        <h1>{{ title }}</h1>
+    </div>
+</section>
+<section class="section container narrow">
+    <div class="panel">
+        <form method="post" enctype="multipart/form-data" novalidate>{{ form.hidden_tag() }}<div class="form-grid">{%
+                for field in [form.name,form.manufacturer,form.price,form.quantity,form.category_id,form.expiry_date] %}
+                <div class="field">{{ field.label }}{{ field(class='input') }}{% for e in field.errors %}<small
+                        class="error">{{ e }}</small>{% endfor %}</div>{% endfor %}</div>
+            <div class="field">{{ form.description.label }}{{ form.description(class='input', rows=6) }}{% for e in
+                form.description.errors %}<small class="error">{{ e }}</small>{% endfor %}</div>
+            <div class="field">{{ form.image.label }}{{ form.image(class='input', accept='.png,.jpg,.jpeg,.gif,.webp')
+                }}<small>Maximum 2 MB. Content is verified server-side.</small>{% for e in form.image.errors %}<small
+                    class="error">{{ e }}</small>{% endfor %}</div>
+            <div class="form-actions">{{ form.submit(class='btn') }}<a class="btn btn-secondary"
+                    href="{{ url_for('admin.products') }}">Cancel</a></div>
+        </form>
+    </div>
+</section>{% endblock %}

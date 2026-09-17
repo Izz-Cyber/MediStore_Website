@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% from 'macros.html' import product_card %}{% block title %}Products · MediStore{% endblock
+%}{% block content %}<section class="page-head">
+    <div class="container"><span class="eyebrow">Our catalogue</span>
+        <h1>Medicines & healthcare</h1>
+        <p>Browse verified inventory. Always follow the product label and consult a qualified professional when needed.
+        </p>
+    </div>
+</section>
+<section class="section container">
+    <form class="filter-bar" method="get">
+        <div class="field grow"><label for="q">Search</label><input class="input" id="q" name="q" value="{{ query }}"
+                maxlength="100" placeholder="Name, description, manufacturer"></div>
+        <div class="field"><label for="category">Category</label><select class="input" id="category" name="category">
+                <option value="">All categories</option>{% for c in categories %}<option value="{{ c.id }}"
+                    {{ 'selected' if selected_category==c.id }}>{{ c.name }}</option>{% endfor %}
+            </select></div><button class="btn" type="submit">Find products</button>
+    </form>
+    <div class="results-line"><strong>{{ products|length }}</strong> result{{ '' if products|length==1 else 's' }}{% if
+        query %} for “{{ query }}”{% endif %}</div>
+    <div class="product-grid">{% for p in products %}{{ product_card(p) }}{% else %}<div class="empty">No products match
+            your search. Try a broader term or category.</div>{% endfor %}</div>
+</section>{% endblock %}

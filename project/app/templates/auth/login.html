@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Sign in · MediStore{% endblock %}{% block content %}<section
+    class="auth-wrap">
+    <div class="auth-card"><span class="eyebrow">Welcome back</span>
+        <h1>Sign in securely</h1>
+        <p>Three failed attempts temporarily lock the account for your protection.</p>
+        <form method="post" novalidate>{{ form.hidden_tag() }}{% for field in [form.identity,form.password] %}<div
+                class="field">{{ field.label }}{{ field(class='input') }}{% for e in field.errors %}<small
+                    class="error">{{ e }}</small>{% endfor %}</div>{% endfor %}<label class="check">{{ form.remember()
+                }} Remember me</label>{{ form.submit(class='btn btn-block') }}</form>
+        <p class="auth-foot">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    </div>
+</section>{% endblock %}

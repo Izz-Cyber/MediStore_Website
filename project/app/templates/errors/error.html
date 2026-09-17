@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}{{ code }} · MediStore{% endblock %}{% block content %}<section
+    class="error-page">
+    <div><span class="error-code">{{ code }}</span>
+        <h1>{% if code==400 %}Invalid request{% elif code==401 %}Authentication required{% elif code==403 %}Access
+            denied{% elif code==404 %}Page not found{% elif code==429 %}Too many requests{% else %}Something went
+            wrong{% endif %}</h1>
+        <p>The request could not be completed. No internal system details have been exposed.</p><a class="btn"
+            href="{{ url_for('main.home') }}">Return home</a>
+    </div>
+</section>{% endblock %}
